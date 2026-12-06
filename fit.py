@@ -87,3 +87,20 @@ print(f"v1: ${v1_value:,.0f} total, ${v1_value / test_count:,.2f} per appointmen
 print(f"Savings: ${savings:,.0f} total, ${savings_per_appointment:,.2f} per appointment")
 print(f"Projected annual savings at {annual_appointments:,} appointments: "
       f"${savings_per_appointment * annual_appointments:,.0f}")
+
+
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree
+
+fig, ax = plt.subplots(figsize=(16, 7))
+plot_tree(
+    v1,
+    feature_names=list(X_train.columns),
+    class_names=["Show", "No-show"],
+    filled=True,
+    impurity=False,
+    fontsize=10,
+    ax=ax,
+)
+fig.savefig("decision_tree_v1.png", dpi=200, bbox_inches="tight")
+plt.close(fig)
